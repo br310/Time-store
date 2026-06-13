@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>متجر الوقت</title>
+<style>
+body{
+font-family:Arial;
+text-align:center;
+background:#111;
+color:white;
+padding:50px;
+}
+button{
+padding:15px 30px;
+font-size:20px;
+background:green;
+color:white;
+border:none;
+border-radius:10px;
+}
+#timer{
+font-size:50px;
+margin-top:30px;
+}
+</style>
+</head>
+<body>
+
+<h1>⏳ متجر الوقت</h1>
+<p>اشتر ساعة وقت وابدأ العد التنازلي</p>
+
+<button onclick="startTimer()">شراء ساعة</button>
+
+<div id="timer">01:00:00</div>
+
+<script>
+function startTimer(){
+let time=3600;
+
+let x=setInterval(function(){
+
+let h=Math.floor(time/3600);
+let m=Math.floor((time%3600)/60);
+let s=time%60;
+
+document.getElementById("timer").innerHTML=
+String(h).padStart(2,'0')+":"+
+String(m).padStart(2,'0')+":"+
+String(s).padStart(2,'0');
+
+time--;
+
+if(time<0){
+clearInterval(x);
+document.getElementById("timer").innerHTML="انتهى الوقت";
+}
+
+},1000);
+}
+</script>
+
+</body>
+</html>
